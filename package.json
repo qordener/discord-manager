@@ -1,0 +1,28 @@
+{
+  "name": "discord-manager",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/dashboard",
+    "apps/desktop",
+    "libs/*"
+  ],
+  "scripts": {
+    "serve:api": "nx run api:serve",
+    "serve:dashboard": "nx run dashboard:serve",
+    "serve:desktop": "nx run desktop:serve",
+    "serve": "nx run-many --target=serve --projects=api,dashboard --parallel",
+    "package:desktop": "nx run desktop:package",
+    "build": "nx run-many --target=build --all",
+    "test": "nx run-many --target=test --all",
+    "lint": "nx run-many --target=lint --all",
+    "bot": "cd apps/bot && .venv/Scripts/activate && python -m bot.main",
+    "graph": "nx graph"
+  },
+  "devDependencies": {
+    "nx": "latest",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2"
+  }
+}

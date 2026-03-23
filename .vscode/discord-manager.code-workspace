@@ -1,0 +1,120 @@
+{
+  "folders": [
+    {
+      "name": "Root",
+      "path": ".."
+    },
+    {
+      "name": "API (NestJS)",
+      "path": "../apps/api"
+    },
+    {
+      "name": "Dashboard (Angular)",
+      "path": "../apps/dashboard"
+    },
+    {
+      "name": "Bot (Python)",
+      "path": "../apps/bot"
+    },
+    {
+      "name": "Desktop (Electron)",
+      "path": "../apps/desktop"
+    },
+    {
+      "name": "Shared Types",
+      "path": "../libs/shared-types"
+    }
+  ],
+  "settings": {
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[python]": {
+      "editor.defaultFormatter": "ms-python.python"
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder:Bot (Python)}/.venv/Scripts/python.exe",
+    "editor.rulers": [100],
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.venv": true,
+      "**/__pycache__": true,
+      "**/dist": true,
+      "**/.nx/cache": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "ms-python.python",
+      "angular.ng-template",
+      "nrwl.angular-console",
+      "firsttris.vscode-jest-runner",
+      "dbaeumer.vscode-eslint"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Serve API",
+        "type": "shell",
+        "command": "yarn serve:api",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "Serve Dashboard",
+        "type": "shell",
+        "command": "yarn serve:dashboard",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "Serve All (API + Dashboard)",
+        "type": "shell",
+        "command": "yarn serve",
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always", "panel": "shared" }
+      },
+      {
+        "label": "Serve Desktop (Electron)",
+        "type": "shell",
+        "command": "yarn serve:desktop",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "Package Desktop (.exe)",
+        "type": "shell",
+        "command": "yarn package:desktop",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "Run Bot",
+        "type": "shell",
+        "command": "yarn bot",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "Build All",
+        "type": "shell",
+        "command": "yarn build",
+        "group": "build"
+      },
+      {
+        "label": "Test All",
+        "type": "shell",
+        "command": "yarn test",
+        "group": "test"
+      },
+      {
+        "label": "NX Graph",
+        "type": "shell",
+        "command": "yarn graph",
+        "group": "build"
+      }
+    ]
+  }
+}

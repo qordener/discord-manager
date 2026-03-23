@@ -1,0 +1,24 @@
+<div class="flex h-screen bg-gray-900">
+  <!-- Sidebar -->
+  <aside class="w-56 bg-gray-800 flex flex-col p-4 gap-2">
+    <div class="flex items-center gap-2 p-2 mb-4">
+      <span class="text-2xl">🤖</span>
+      <span class="font-bold text-lg">Discord Manager</span>
+    </div>
+    @for (item of nav; track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="bg-indigo-600"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors"
+      >
+        <span>{{ item.icon }}</span>
+        <span class="text-sm">{{ item.label }}</span>
+      </a>
+    }
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 overflow-auto">
+    <router-outlet />
+  </main>
+</div>

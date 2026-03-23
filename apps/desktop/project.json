@@ -1,0 +1,40 @@
+{
+  "name": "desktop",
+  "$schema": "../../node_modules/nx/schemas/project.json",
+  "sourceRoot": "apps/desktop/src",
+  "projectType": "application",
+  "tags": ["scope:desktop", "type:app"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "npx nx run dashboard:serve",
+          "npx wait-on http://localhost:4200 && npx tsc -p apps/desktop/tsconfig.json && npx electron apps/desktop/dist/main.js"
+        ],
+        "parallel": true,
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "npx nx run dashboard:build",
+          "npx tsc -p tsconfig.json"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      },
+      "cache": true
+    },
+    "package": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx electron-builder --config electron-builder.config.js",
+        "cwd": "{projectRoot}"
+      },
+      "dependsOn": ["build"]
+    }
+  }
+}

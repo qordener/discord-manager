@@ -1,0 +1,86 @@
+<div class="p-6 max-w-3xl">
+  <h1 class="text-2xl font-bold mb-6">Paramètres</h1>
+
+  @if (error) {
+    <div class="bg-red-900/30 border border-red-700 rounded-lg p-4 text-red-300 mb-6">
+      Impossible de charger les paramètres. Vérifie que l'API tourne.
+    </div>
+  }
+
+  @if (rules) {
+    <!-- En-tête -->
+    <section class="bg-gray-800 rounded-lg p-5 mb-4">
+      <h2 class="text-lg font-semibold mb-4">📜 Règlement du serveur</h2>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Titre de l'embed</label>
+          <input [(ngModel)]="rules.title" class="w-full bg-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Introduction</label>
+          <textarea [(ngModel)]="rules.intro" rows="2" class="w-full bg-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+        </div>
+        <div class="flex gap-3">
+          <div class="flex-1">
+            <label class="block text-sm text-gray-400 mb-1">Pied de page</label>
+            <input [(ngModel)]="rules.footer" class="w-full bg-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="w-32">
+            <label class="block text-sm text-gray-400 mb-1">Couleur</label>
+            <div class="flex items-center gap-2 bg-gray-700 rounded px-3 py-2">
+              <input type="color" [(ngModel)]="rules.color" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+              <span class="text-sm font-mono text-gray-300">{{ rules.color }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Règles -->
+    <section class="bg-gray-800 rounded-lg p-5 mb-4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold">Règles ({{ rules.rules.length }})</h2>
+        <button (click)="addRule()" class="text-sm bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 rounded transition-colors">
+          + Ajouter
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        @for (rule of rules.rules; track trackById($index, rule); let i = $index) {
+          <div class="bg-gray-700/60 rounded-lg p-4 border border-gray-600/50">
+            <div class="flex gap-2 mb-3">
+              <input [(ngModel)]="rule.emoji" maxlength="4" class="w-14 bg-gray-700 rounded px-2 py-1.5 text-center text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔞" />
+              <input [(ngModel)]="rule.title" class="flex-1 bg-gray-700 rounded px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Titre de la règle" />
+              <div class="flex gap-1">
+                <button (click)="moveRule(i, -1)" [disabled]="i === 0" class="px-2 py-1.5 bg-gray-600 hover:bg-gray-500 rounded text-xs disabled:opacity-30 transition-colors">↑</button>
+                <button (click)="moveRule(i, 1)" [disabled]="i === rules.rules.length - 1" class="px-2 py-1.5 bg-gray-600 hover:bg-gray-500 rounded text-xs disabled:opacity-30 transition-colors">↓</button>
+                <button (click)="removeRule(i)" class="px-2 py-1.5 bg-red-700/60 hover:bg-red-600 rounded text-xs transition-colors">✕</button>
+              </div>
+            </div>
+            <textarea [(ngModel)]="rule.description" rows="2" class="w-full bg-gray-700 rounded px-3 py-2 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Description de la règle..."></textarea>
+          </div>
+        } @empty {
+          <p class="text-center text-gray-500 py-4 text-sm">Aucune règle. Cliquez sur "+ Ajouter".</p>
+        }
+      </div>
+    </section>
+
+    <!-- Aperçu commande -->
+    <div class="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-4 text-sm text-gray-400">
+      <p class="font-medium text-gray-300 mb-1">Utilisation dans Discord</p>
+      <code class="text-indigo-400">/rules</code> — poste dans le salon actuel<br>
+      <code class="text-indigo-400">/rules #règlement</code> — poste dans un salon spécifique
+    </div>
+
+    <!-- Bouton sauvegarde -->
+    <div class="flex items-center gap-3">
+      <button (click)="save()" [disabled]="saving" class="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-5 py-2.5 rounded font-medium transition-colors">
+        {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+      @if (saved) {
+        <span class="text-green-400 text-sm">✓ Sauvegardé</span>
+      }
+    </div>
+  }
+</div>

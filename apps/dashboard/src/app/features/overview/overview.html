@@ -1,0 +1,49 @@
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-6">Vue d'ensemble</h1>
+
+  @if (config) {
+    <div class="grid grid-cols-3 gap-4 mb-8">
+      <div class="bg-gray-800 rounded-lg p-4">
+        <p class="text-gray-400 text-sm">Préfixe</p>
+        <p class="text-xl font-bold">{{ config.prefix }}</p>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-4">
+        <p class="text-gray-400 text-sm">IA</p>
+        <p class="text-xl font-bold" [class.text-green-400]="config.aiEnabled" [class.text-red-400]="!config.aiEnabled">
+          {{ config.aiEnabled ? 'Activée' : 'Désactivée' }}
+        </p>
+      </div>
+      <div class="bg-gray-800 rounded-lg p-4">
+        <p class="text-gray-400 text-sm">Modération</p>
+        <p class="text-xl font-bold" [class.text-green-400]="config.moderationEnabled" [class.text-red-400]="!config.moderationEnabled">
+          {{ config.moderationEnabled ? 'Active' : 'Inactive' }}
+        </p>
+      </div>
+    </div>
+  }
+
+  <h2 class="text-lg font-semibold mb-3">Dernières commandes</h2>
+  <div class="bg-gray-800 rounded-lg overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-700">
+        <tr>
+          <th class="text-left p-3">Utilisateur</th>
+          <th class="text-left p-3">Commande</th>
+          <th class="text-left p-3">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (log of logs; track log.timestamp) {
+          <tr class="border-t border-gray-700 hover:bg-gray-750">
+            <td class="p-3">{{ log.userId }}</td>
+            <td class="p-3 font-mono text-indigo-400">{{ log.command }}</td>
+            <td class="p-3 text-gray-400">{{ log.timestamp | date:'short' }}</td>
+          </tr>
+        }
+        @empty {
+          <tr><td colspan="3" class="p-4 text-center text-gray-500">Aucune commande enregistrée</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

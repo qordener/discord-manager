@@ -1,0 +1,32 @@
+{
+  "name": "dashboard",
+  "$schema": "../../node_modules/nx/schemas/project.json",
+  "sourceRoot": "apps/dashboard/src",
+  "projectType": "application",
+  "tags": ["scope:dashboard", "type:app"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../node_modules/@angular/cli/bin/ng.js serve",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../node_modules/@angular/cli/bin/ng.js build",
+        "cwd": "{projectRoot}"
+      },
+      "cache": true
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node ../../node_modules/@angular/cli/bin/ng.js test",
+        "cwd": "{projectRoot}"
+      },
+      "cache": true
+    }
+  }
+}

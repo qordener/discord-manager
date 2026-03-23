@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "paths": {
+      "@discord-manager/shared-types": ["libs/shared-types/src/index.ts"]
+    }
+  }
+}

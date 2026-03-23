@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(yarn --version)",
+      "Bash(npm --version)",
+      "Bash(corepack --version)",
+      "Bash(corepack enable:*)",
+      "Bash(corepack prepare:*)",
+      "Bash(npm install:*)",
+      "Bash(yarn install:*)",
+      "Bash(npx nx:*)",
+      "Bash(npx ng:*)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /PID 38584 /F)",
+      "Bash(cmd.exe /c \"taskkill /PID 38584 /F\")",
+      "Bash(powershell -Command \"Stop-Process -Id 38584 -Force\")"
+    ]
+  }
+}

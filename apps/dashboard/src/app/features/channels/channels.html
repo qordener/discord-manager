@@ -1,0 +1,60 @@
+<div class="p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Salons du serveur</h1>
+    @if (!loading && !error) {
+      <span class="text-sm text-gray-400 bg-gray-800 px-3 py-1 rounded-full">
+        {{ totalChannels() }} salon{{ totalChannels() > 1 ? 's' : '' }}
+      </span>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center justify-center py-20 text-gray-400">
+      <span class="animate-pulse">Chargement des salons...</span>
+    </div>
+  }
+
+  @if (error) {
+    <div class="bg-red-900/30 border border-red-700 rounded-lg p-4 text-red-300">
+      Impossible de récupérer les salons. Vérifie que l'API tourne et que
+      <code class="bg-red-900/50 px-1 rounded">DISCORD_TOKEN</code> est configuré dans
+      <code class="bg-red-900/50 px-1 rounded">apps/api/.env</code>.
+    </div>
+  }
+
+  @if (!loading && !error) {
+    <div class="space-y-4">
+      @for (category of categories; track category.id) {
+        <div class="bg-gray-800 rounded-lg overflow-hidden">
+          <!-- En-tête catégorie -->
+          <div class="flex items-center gap-2 px-4 py-3 bg-gray-750 border-b border-gray-700">
+            <span class="text-lg">📁</span>
+            <span class="font-semibold text-gray-200 uppercase text-sm tracking-wider">
+              {{ category.name }}
+            </span>
+            <span class="ml-auto text-xs text-gray-500">
+              {{ category.channels.length }} salon{{ category.channels.length > 1 ? 's' : '' }}
+            </span>
+          </div>
+
+          <!-- Salons -->
+          <div class="divide-y divide-gray-700/50">
+            @for (channel of category.channels; track channel.id) {
+              <div class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-700/50 transition-colors">
+                <span class="w-5 text-center text-gray-400 shrink-0">
+                  {{ getIcon(channel.type) }}
+                </span>
+                <span class="text-gray-200">{{ channel.name }}</span>
+                <span class="ml-auto text-xs text-gray-600 bg-gray-900/50 px-2 py-0.5 rounded">
+                  {{ getLabel(channel.type) }}
+                </span>
+              </div>
+            } @empty {
+              <div class="px-4 py-3 text-gray-500 text-sm italic">Aucun salon</div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
